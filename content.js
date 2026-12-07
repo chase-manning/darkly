@@ -9,7 +9,7 @@ const on = () => {
 };
 
 // Get the site settings from the storage
-chrome.storage.local.get([STORAGE_KEY], function (result) {
+chrome.storage.local.get([STORAGE_KEY], (result) => {
   siteSettings = result[STORAGE_KEY] || {};
 
   // Toggle the site settings based on the current config
@@ -59,9 +59,8 @@ const daytime = () => {
 };
 
 // Listen for the key combination to toggle the site settings
-document.addEventListener("keydown", function (event) {
-  // If the key combination is 'Ctrl + Shift + L', toggle the site settings
-  if ((event.ctrlKey || event.metaKey) && event.shiftKey && event.key === "l") {
+document.addEventListener("keydown", (event) => {
+  if ((event.ctrlKey || event.metaKey) && event.shiftKey && event.key.toLowerCase() === "l") {
     if (on()) daytime();
     else nighttime();
   }
